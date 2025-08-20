@@ -1,0 +1,10 @@
+<h1>Create New Post</h1>
+<form action="/posts" method="POST" enctype="multipart/form-data">
+    <input type="text" name="title" placeholder="Post title" required>
+    <br>
+    <textarea name="content" placeholder="Write your post..." required></textarea>
+    <br>
+    <input type="file" name="image">
+    <br>
+    <button type="submit">Post</button>
+</form>

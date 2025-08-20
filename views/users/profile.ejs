@@ -1,0 +1,36 @@
+<h2><%= profileUser.username %>'s Profile</h2>
+<p><%= profileUser.bio || "No bio yet." %></p>
+
+<% if (user && user.username === profileUser.username) { %>
+<form action="/users/<%= profileUser.username %>/edit" method="POST" class="mb-4">
+    <textarea name="bio" class="form-control mb-2" placeholder="Edit your bio"><%= profileUser.bio %></textarea>
+    <button class="btn btn-warning">Update Bio</button>
+</form>
+<% } %>
+
+<h3>Posts</h3>
+<% posts.forEach(post => { %>
+<div class="card mb-3">
+    <div class="card-body">
+        <p><%= post.content %></p>
+        <% if (post.image) { %>
+            <img src="<%= post.image %>" class="img-fluid">
+        <% } %>
+    </div>
+</div>
+<% }) %>
+
+<h3><%= profileUser.username %></h3>
+<p>Followers: <%= profileUser.followers.length %> | Following: <%= profileUser.following.length %></p>
+
+<% if (user && user._id.toString() !== profileUser._id.toString()) { %>
+  <% if (user.following.some(f => f.toString() === profileUser._id.toString())) { %>
+    <form action="/users/<%= profileUser._id %>/unfollow" method="POST">
+      <button class="btn btn-danger">Unfollow</button>
+    </form>
+  <% } else { %>
+    <form action="/users/<%= profileUser._id %>/follow" method="POST">
+      <button class="btn btn-primary">Follow</button>
+    </form>
+  <% } %>
+<% } %>
